@@ -22,3 +22,10 @@ pub fn clamp(self: *const Interval, val: f32) f32 {
     if (val > self.max) return self.max;
     return val;
 }
+
+pub fn expand(self: *const Interval, delta: f32) Interval {
+    return .{
+        .min = self.min - delta,
+        .max = self.max + delta,
+    };
+}
